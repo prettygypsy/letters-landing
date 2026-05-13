@@ -396,14 +396,14 @@
     border-bottom: 1px solid #3D2E20;
     padding: 14px 0;
     font-family: var(--serif);
-    font-size: 16px;
-    font-weight: 300;
-    color: var(--cream);
+    font-size: 18px;
+    font-weight: 400;
+    color: #F5F0E8;
     outline: none;
     transition: border-color 0.3s;
     width: 100%;
   }
-  .form input::placeholder { color: #5C4535; }
+  .form input::placeholder { color: #A89070; font-weight: 400; font-size: 18px; }
   .form input:focus { border-bottom-color: var(--gold); }
   .form-submit {
     margin-top: 10px;
@@ -591,7 +591,7 @@
     <p class="form-label">Download your free copy</p>
     <h2 class="form-title">Get <em>Letters to<br>Each Other</em></h2>
     <p class="form-sub">Enter your details and I'll send it straight to your inbox. Free, always.</p>
-    <form class="form" action="https://YOUR_SUPABASE_PROJECT.supabase.co/functions/v1/subscribe" method="POST" id="signup-form">
+    <form class="form" action="https://binbiemvhlkayqwufvet.supabase.co/functions/v1/subscribe" method="POST" id="signup-form">
       <input type="text" name="first_name" placeholder="Your first name" required autocomplete="given-name" />
       <input type="email" name="email" placeholder="Your email address" required autocomplete="email" />
       <button type="submit" class="form-submit">Send me the letters</button>
@@ -618,9 +618,9 @@
     btn.disabled = true;
 
     try {
-      const res = await fetch('https://YOUR_SUPABASE_PROJECT.supabase.co/functions/v1/subscribe', {
+      const res = await fetch('https://binbiemvhlkayqwufvet.supabase.co/functions/v1/subscribe', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpbmJpZW12aGxrYXlxd3VmdmV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2MzgzMjUsImV4cCI6MjA5NDIxNDMyNX0.YOfUq_PA3Df_0aKO5rL0ZLAXASDnOiAwgFkOKHeb7uY' },
         body: JSON.stringify({ first_name: firstName, email: email })
       });
 
